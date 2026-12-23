@@ -7,6 +7,7 @@ import Services from './Services';
 import Advantages from './Advantages';
 import HowItWorks from './HowItWorks';
 import QuoteForm from './QuoteForm';
+import Gallery from './Gallery';
 import CoverageMap from './CoverageMap';
 import Contact from './Contact';
 import Footer from './Footer';
@@ -23,6 +24,7 @@ export default function App() {
       <Header t={t} />
       <HowItWorks />
       <Services t={t} />
+      <Gallery />
       <QuoteForm t={t} />
       <Advantages t={t} />
       <CoverageMap t={t} />
