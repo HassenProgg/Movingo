@@ -3,7 +3,6 @@
 import React from 'react';
 import { MotionConfig } from 'motion/react';
 import Header from './Header';
-import Hero from './Hero';
 import Services from './Services';
 import Advantages from './Advantages';
 import HowItWorks from './HowItWorks';
@@ -23,7 +22,6 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user"><div className="movingo-site flex flex-col min-h-screen">
       <Header t={t} />
-      <Hero t={t} />
       <HowItWorks />
       <Services t={t} />
       <Gallery />
