@@ -9,7 +9,7 @@ import { useLanguage } from '@/lib/LanguageContext';
 const stories = {
   fr: {
     eyebrow: 'DÉMÉNAGEMENT & TRANSPORT · TUNISIE',
-    title: 'Un déménagement', accent: 'bien organisé.',
+    title: 'Trois étapes,', accent: 'sans stress.',
     intro: 'De la préparation à l’installation, des prestations adaptées à votre logement et à votre calendrier.',
     scroll: 'Faites défiler pour découvrir les étapes', cta: 'Obtenir un devis', phone: '24 190 486', call: 'Appeler MOVINGO', skip: 'Accéder au devis',
     steps: [
@@ -19,7 +19,7 @@ const stories = {
     ],
   },
   en: {
-    eyebrow: 'MOVING & TRANSPORT · TUNISIA', title: 'A move,', accent: 'well planned.',
+    eyebrow: 'MOVING & TRANSPORT · TUNISIA', title: 'Three steps,', accent: 'no stress.',
     intro: 'From preparation to installation, choose the services that suit your home and schedule.', scroll: 'Scroll to see each stage', cta: 'Request a quote', phone: '24 190 486', call: 'Call MOVINGO', skip: 'Go to quote',
     steps: [
       { title: 'Preparation', text: 'We confirm the services you need and how the move will be organised.', tag: 'Preparation' },
@@ -28,7 +28,7 @@ const stories = {
     ],
   },
   ar: {
-    eyebrow: 'نقل الأثاث · تونس', title: 'نقل منظّم،', accent: 'وفق احتياجاتكم.',
+    eyebrow: 'نقل الأثاث · تونس', title: 'ثلاث مراحل،', accent: 'دون عناء.',
     intro: 'من التحضير إلى التركيب، اختاروا الخدمات المناسبة لمسكنكم والموعد المحدد.', scroll: 'مرّر لمشاهدة مراحل النقل', cta: 'اطلبوا عرض سعر', phone: '24 190 486', call: 'اتصلوا بموفينجو', skip: 'الانتقال إلى عرض السعر',
     steps: [
       { title: 'التحضير', text: 'نحدّد معكم الخدمات المطلوبة وخطوات تنظيم عملية النقل.', tag: 'التحضير' },
@@ -65,13 +65,12 @@ export default function HowItWorks() {
   const icons = [Package, Truck, Home];
 
   return (
-    <section ref={ref} id="home" className={`journey-section${reduced ? ' journey-static' : ''}`} aria-labelledby="home-title" data-arrived={arrived || reduced}>
-      <span id="journey" className="journey-anchor" aria-hidden="true" />
+    <section ref={ref} id="journey" className={`journey-section${reduced ? ' journey-static' : ''}`} aria-labelledby="journey-title" data-arrived={arrived || reduced}>
       <div className="journey-sticky">
         <div className="site-container journey-layout">
           <div className="journey-copy">
             <p className="eyebrow">{c.eyebrow}</p>
-            <h1 id="home-title" className="journey-title">{c.title}<br /><em>{c.accent}</em></h1>
+            <h2 id="journey-title" className="journey-title">{c.title}<br /><em>{c.accent}</em></h2>
             <p className="journey-intro">{c.intro}</p>
             <div className="journey-hero-actions"><a href="#quote" className="button-primary">{c.cta}<ArrowUpRight size={18} /></a><a href="tel:+21624190486" className="journey-phone" dir="ltr" aria-label={`${c.call}: +216 24 190 486`}><PhoneCall size={17} /><span><small>{c.call}</small><strong>{c.phone}</strong></span></a></div>
             <ol className="journey-chapters">
