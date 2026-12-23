@@ -1,10 +1,13 @@
 'use client';
 
 import { ArrowUpRight, Building2, Home, Package, Snowflake, Truck, Wrench } from 'lucide-react';
+import Image from 'next/image';
 import { useLanguage } from '@/lib/LanguageContext';
 import Reveal from './Reveal';
 
 const serviceIcons = [Home, Building2, Package, Truck, Wrench, Snowflake];
+// No job photo exists yet for air conditioning & heating, so that card keeps an icon panel.
+const servicePhotos = ['canape-filme', 'bureaux-installes', 'ecrans-emballes', 'chargement-camion', 'equipe-montage', null];
 
 export default function Services({ t }: { t: any }) {
   const { language } = useLanguage();
@@ -26,6 +29,7 @@ export default function Services({ t }: { t: any }) {
             const Icon = serviceIcons[i];
             return (
               <Reveal key={service.title} delay={(i % 3) * 0.08} className="service-column service-card">
+                <div className="service-photo" aria-hidden="true">{servicePhotos[i] ? <Image src={`/photos/${servicePhotos[i]}.jpg`} alt="" fill sizes="(max-width: 600px) 100vw, 33vw" /> : <Icon size={56} strokeWidth={1} />}</div>
                 <div className="service-top"><Icon size={27} strokeWidth={1.35}/><span>0{i + 1}</span></div>
                 <h3>{service.title}</h3>
                 <p className="service-description">{service.description}</p>
